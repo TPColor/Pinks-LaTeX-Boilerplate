@@ -1,0 +1,43 @@
+# LaTeX build output
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# project generated files
+/main.pdf
+/main.pre
+
+# build directories
+/.auctex-auto/
+/_minted-*/
+/build/
+/out/
+
+# editor and operating-system clutter
+*~
+*.bak
+*.swp
+.DS_Store
+Thumbs.db

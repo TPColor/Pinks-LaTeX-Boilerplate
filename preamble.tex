@@ -3,21 +3,85 @@
 
 \usepackage{amsmath, amssymb, amsthm} % basic packages
 \usepackage{xparse}
-\usepackage[dvipsnames,svgnames,table]{xcolor} % cool colors n other shit
+\usepackage[dvipsnames,svgnames,table]{xcolor} % cool colors n other stuff
 \usepackage[most]{tcolorbox} % simple boxes
 \usepackage[framemethod=TikZ]{mdframed} % framed boxes
-\usetikzlibrary{shadows} % shadows no shit
+\usetikzlibrary{shadows} % shadows no duh
 \usepackage[margin=1in]{geometry} % margins
 \usepackage{graphicx} % Required for inserting images
 \usepackage{thmtools}
 \usepackage{etoolbox} % for \pretocmd
+\usepackage{enumerate} % numbered list instead of bullet points
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue
+}
 
 \usepackage{mathdots} % for ascending diagonal dots
 \usepackage{wasysym} % for lightning (contradiction)
-\newcommand{\whenever}{\mathrel{\reflectbox{$\implies$}}} % converse
 \usepackage{upgreek} % need uptau
+\usepackage{esint} % for oiint etc
 
-\input{style} 
+\newcommand{\op}{\operatorname} % macro for operatorname
+
+% mathbb
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+
+% for inequalities
+\newcommand{\cycsum}{\sum_{\mathrm{cyc}}}
+\newcommand{\symsum}{\sum_{\mathrm{sym}}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+
+% arrows
+\newcommand{\whenever}{\mathrel{\reflectbox{$\implies$}}} % converse
+\newcommand{\from}{\mathrel{\reflectbox{$\to$}}} % map going backwards? idk
+
+% common in number theory
+\newcommand{\cbrt}[1]{\sqrt[3]{#1}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\DeclareMathOperator{\lcm}{lcm}
+
+% geometry
+\newcommand{\dangle}{\measuredangle} % directed angle
+\newcommand{\ray}[1]{\overrightarrow{#1}}
+\newcommand{\seg}[1]{\overline{#1}}
+
+% linear algebra
+\DeclareMathOperator{\id}{id} % identity map (lowercase)
+\DeclareMathOperator{\Id}{Id} % identity map (uppercase)
+\DeclareMathOperator{\Span}{Span} % span
+\DeclareMathOperator{\Hom}{Hom} % set of homomorphisms from V to W
+\DeclareMathOperator{\Ker}{Ker} % Kernel
+\DeclareMathOperator{\Img}{Im} % Image
+\DeclareMathOperator{\rank}{rank} % rank
+\DeclareMathOperator{\Tr}{Tr} % trace
+\DeclareMathOperator{\Sp}{Sp} % spectrum
+\DeclareMathOperator{\GL}{GL} % general linear group (set of invertible matrices of that size)
+
+% misc
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\DeclareMathOperator{\sgn}{sgn} % sign
+\DeclareMathOperator{\cis}{cis}
+\DeclareMathOperator*{\argmin}{arg min}
+\DeclareMathOperator*{\argmax}{arg max}
+
+% increases matrix horizontal separation (default is 0pt)
+\renewenvironment{bmatrix}
+    {\left[\hspace{4pt}\begin{matrix}}
+    {\end{matrix}\hspace{4pt}\right]}
+
+\input{style}
 
 % fancy "definition" environments
 \declaretheorem[style=defstyle,name=Definition,numberwithin=section]{definition}
